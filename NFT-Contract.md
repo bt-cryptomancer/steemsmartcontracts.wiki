@@ -42,3 +42,18 @@ Creates a new NFT. A creation fee of 100 ENG is required.
 ```
 
 # Tables available:
+## nfts:
+contains definitions of each NFT
+* fields
+  * issuer = the Steem account that owns the NFT (i.e. called the create action)
+  * symbol = the token symbol
+  * name = the human friendly name of the token
+  * metadata = token metadata such as the URL and long text description
+  * maxSupply = max supply of the token, or 0 if supply is unlimited
+  * supply = the number of tokens which have been issued to date
+  * circulatingSupply = the number of tokens in circulation (i.e. tokens that have not been burned)
+  * delegationEnabled = is delegation enabled for this NFT? (true / false)
+  * undelegationCooldown = if delegation is enabled, this will be the number of days of cooldown needed when a token is undelegated
+  * authorizedIssuingAccounts = list of Steem accounts authorized to issue tokens on behalf of the NFT owner
+  * authorizedIssuingContracts = list of smart contracts authorized to issue tokens on behalf of the NFT owner
+  * properties = schema definition of any data properties belonging to this NFT
