@@ -226,7 +226,7 @@ Transfers ownership of an NFT from the current owner to another Steem account.
 ```
 
 ## Configuring Data Properties
-Once you have created your new NFT, most likely the next thing you will want to do is define some data properties for it. Data properties are the details that make each NFT unique. You can have as many data properties as you want, but since on-chain storage space is precious, adding a lot of data properties will cost a lot in fees. So you are encouraged to be concise & compact when designing your storage schema, and use links to off-chain storage whenever possible.
+Once you have created your new NFT, most likely the next thing you will want to do is define some data properties for it. Data properties are the details that make each NFT unique. You can have as many data properties as you want, but since on-chain storage space is precious, adding a lot of data properties will cost a lot in fees. Issuance fees also increase as the number of data properties increases. So you are encouraged to be concise & compact when designing your storage schema, and use links to off-chain storage whenever possible.
 
 The first 3 data properties are free. For each data property added beyond the first three, you must pay a fee of 100 ENG.
 
