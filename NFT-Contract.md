@@ -412,6 +412,78 @@ Enables the delegation feature for a token. A fee of 1000 ENG is required to per
 ```
 Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action! One day is the minimum cooldown time.
 
+### delegate:
+Delegates one or more tokens to another account or smart contract. Can only be called if an NFT has previously had delegation enabled through the enableDelegation action. If a token is already delegated, it cannot be delegated again until it has been undelegated.
+* requires active key: yes
+
+* can be called by: Steem account or smart contract that holds the token(s) to be delegated
+
+* parameters:
+  * to (string): Steem account or smart contract to delegate the token(s) to
+  * **(optional)** fromType (string): indicates whether this action is being called by a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user. Note that a smart contract can still set this to user in order to execute the delegation on behalf of a Steem account rather than the calling contract itself.
+  * **(optional)** toType (string): indicates whether the target specified by the "to" parameter is a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user.
+  * nfts (array of object): list of tokens to delegate. Should be formatted as follows: ``[ {"symbol":"SYMBOLONE", "ids":["1","2","3", ...]}, {"symbol":"SYMBOLTWO", "ids":["1","2","3", ...]}, ... ]``
+
+A maximum of 100 tokens can be delegated in a single call of this action. Note that tokens cannot be delegated to the null account.
+
+* examples:
+```
+// user -> user
+{
+    "contractName": "nft",
+    "contractAction": "delegate",
+    "contractPayload": {
+        "to": "cryptomancer",
+        "nfts": [
+            {"symbol":"TSTNFT", "ids":["200"]},
+            {"symbol":"DRAGON", "ids":["1","1000","10000","9999"]}
+        ]
+    }
+}
+
+// user -> contract
+{
+    "contractName": "nft",
+    "contractAction": "delegate",
+    "contractPayload": {
+        "to": "splinterlands",
+        "toType":"contract",
+        "nfts": [
+            {"symbol":"TSTNFT", "ids":["200"]},
+            {"symbol":"DRAGON", "ids":["1","1000","10000","9999"]}
+        ]
+    }
+}
+
+// contract -> contract
+{
+    "contractName": "nft",
+    "contractAction": "delegate",
+    "contractPayload": {
+        "to": "splinterlands",
+        "toType":"contract",
+        "fromType":"contract",
+        "nfts": [
+            {"symbol":"DRAGON", "ids":["111","112"]}
+        ]
+    }
+}
+
+// contract -> user
+{
+    "contractName": "nft",
+    "contractAction": "delegate",
+    "contractPayload": {
+        "to": "aggroed",
+        "toType":"user",      // could have omitted this, but including it here for clarity
+        "fromType":"contract",
+        "nfts": [
+            {"symbol":"NFTNFT", "ids":["987654"]}
+        ]
+    }
+}
+```
+
 ## Other actions
 ### transfer:
 Transfers one or more tokens to another account or smart contract.
