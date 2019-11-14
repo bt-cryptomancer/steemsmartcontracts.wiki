@@ -203,6 +203,28 @@ Removes smart contracts from the list of contracts that are authorized to issue 
 ```
 If the current authorized contract list is ``[ "mycontract","anothercontract","mygamecontract" ]``, then after calling the above example action, the list will be updated to ``[ "anothercontract" ]``
 
+### transferOwnership:
+Transfers ownership of an NFT from the current owner to another Steem account
+* requires active key: yes
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * to (string): Steem account to become the new owner (3 <= length <= 16)
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "transferOwnership",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "to": "aggroed"
+    }
+}
+```
+
 
 # Tables available:
 ## params:
