@@ -232,9 +232,11 @@ The first 3 data properties are free. For each data property added beyond the fi
 
 Data properties are limited to the following types:
 
-* number = represents any number, can be integer or floating type. The precision of a number is limited to what is supported by Javascript number primitives (since Javascript is what smart contracts are implemented in). If you require a greater degree of precision, or if rounding errors are of concern (for example with financial applications), then you should use the string data property type instead.
-* string = can contain any text data, limited to a maximum of 100 characters
-* boolean = represents a true / false value
+* **number** = represents any number, can be integer or floating type. The precision of a number is limited to what is supported by Javascript number primitives (since Javascript is what smart contracts are implemented in). If you require a greater degree of precision, or if rounding errors are of concern (for example with financial applications), then you should use the string data property type instead.
+* **string **= can contain any text data, limited to a maximum of 100 characters
+* **boolean **= represents a true / false value
+
+To prevent abuse, JSON type is not directly supported. If you wish to format your data as JSON, you can stringify it and use a string data property. Do keep in mind the maximum length; if you have a lot of data to store, you may need to break it into sections and use multiple data properties.
 
 In addition, data properties can be defined as **read only**. A read only property can be set exactly one time, and then never changed again. This is ideal for static data that needs to be set on an NFT during issuance and does not require later edits.
 
