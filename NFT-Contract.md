@@ -204,7 +204,7 @@ Removes smart contracts from the list of contracts that are authorized to issue 
 If the current authorized contract list is ``[ "mycontract","anothercontract","mygamecontract" ]``, then after calling the above example action, the list will be updated to ``[ "anothercontract" ]``
 
 ### transferOwnership:
-Transfers ownership of an NFT from the current owner to another Steem account
+Transfers ownership of an NFT from the current owner to another Steem account.
 * requires active key: yes
 
 * can be called by: Steem account that owns the NFT
@@ -225,6 +225,47 @@ Transfers ownership of an NFT from the current owner to another Steem account
 }
 ```
 
+## Delegation
+### enableDelegation:
+Enables the delegation feature for a token. A fee of 1000 ENG is required to perform this action.
+* requires active key: yes
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * undelegationCooldown (integer): number of days that a user will have to wait until the tokens that were delegated are returned to them (between 1 and 18,250 days - 50 years)
+
+* examples:
+```
+{
+    "contractName": "nft",
+    "contractAction": "enableDelegation",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "undelegationCooldown": 1, // 1 day to cooldown
+    }
+}
+
+{
+    "contractName": "nft",
+    "contractAction": "enableDelegation",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "undelegationCooldown": 30, // 30 days to cooldown
+    }
+}
+
+{
+    "contractName": "nft",
+    "contractAction": "enableDelegation",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "undelegationCooldown": 91, // 13 weeks to cooldown
+    }
+}
+```
+Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action!
 
 # Tables available:
 ## params:
