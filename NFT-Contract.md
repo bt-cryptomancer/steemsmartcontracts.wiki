@@ -391,6 +391,8 @@ The only way to retrieve locked tokens is by burning the NFT token that contains
 
 Thus locked tokens are a way to give intrinsic value to an NFT, above & beyond what the NFT is worth in its own right. Token holders are incentivized to burn their NFTs in order to get back the value of the regular tokens locked within.
 
+A maximum of 10 different types of tokens can be locked up in a single NFT token (though the quantity of each has no limit).
+
 ### token IDs
 
 Each issued NFT token has its own unique ID number. This ID starts at 1 for each token symbol, and increments by 1 every time a new token is issued. Thus if you issue a new instance of a MYNFT, and the ID of that newly issued token is 501, you know it is the 501st MYNFT to be issued. Token ID numbers can be used to look up data properties through RPC queries, or to identify tokens to be the subject of transfer, burn, delegate, etc actions.
