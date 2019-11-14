@@ -838,4 +838,44 @@ The delegatedTo field has its own structure as follows:
 
 * examples of typical token data:
 ```
+{
+    _id: 4,
+    account: 'marc',
+    ownedBy: 'u',
+    lockedTokens: {},
+    properties: {}
+}
+
+{
+    _id: 605,
+    account: 'gamecontract',
+    ownedBy: 'c',
+    lockedTokens: { ENG: '10', SPT: '0.5' },
+    properties: { color: 'red', frozen: true }
+}
+
+{
+    _id: 222,
+    account: 'aggroed',
+    ownedBy: 'u',
+    lockedTokens: { ENG: '10', TKN: '0.01' },
+    properties: { color: 'orange' },
+    delegatedTo: {
+        account: 'cryptomancer',
+        ownedBy: 'u'
+    }
+}
+
+{
+    _id: 12345,
+    account: 'testContract',
+    ownedBy: 'c',
+    lockedTokens: {},
+    properties: { color: 'blue', edition: 1 },
+    delegatedTo: {
+        account: 'contract2',
+        ownedBy: 'c',
+        undelegateAt: 1528243200000
+    }
+}
 ```
