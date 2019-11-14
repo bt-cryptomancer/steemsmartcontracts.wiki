@@ -370,6 +370,17 @@ A maximum of 100 tokens can be edited in a single call of this action.
 ```
 Data properties that are not included in the list of properties to edit will have their values left unchanged.
 
+## Token issuance
+Once an NFT has been created, its data properties defined, and editing permissions set, it's time to issue some tokens!
+
+There is a fee per each token issued, which the issuing account or smart contract must pay. The issuer can choose to pay the fee in one of several different regular Steem Engine token types. Initially, such fees will be payable in ENG or PAL. The issuance fee is calculated as follows:
+
+``fee = base fee + ((base fee) x (number of data properties))``
+
+The base fee when paying with ENG or PAL is 0.001. The fee reflects the fact that on-chain storage has a cost, so the more data properties an NFT has, the higher the issuance fee will be per token.
+
+**Example:** you want to issue 3 tokens and pay the fees in ENG. Your NFT has 4 data properties. You will pay 0.005 ENG per token issued (the base fee of 0.001, plus an additional 0.001 for each data property). The total cost to issue 3 tokens will be 0.015 ENG. 
+
 ## Delegation
 ### enableDelegation:
 Enables the delegation feature for a token. A fee of 1000 ENG is required to perform this action.
