@@ -1,6 +1,44 @@
 # Table of Contents
 
 * [Creating new NFTS](#creating-new-nfts)
+  * actions:
+  * [create](#create)
+* [Managing NFT metadata](#managing-nft-metadata)
+  * actions:
+  * [updateUrl](#updateurl)
+  * [updateMetadata](#updatemetadata)
+  * [updateName](#updatename)
+  * [addAuthorizedIssuingAccounts](#addauthorizedissuingaccounts)
+  * [addAuthorizedIssuingContracts](#addauthorizedissuingcontracts)
+  * [removeAuthorizedIssuingAccounts](#removeauthorizedissuingaccounts)
+  * [removeAuthorizedIssuingContracts](#removeauthorizedissuingcontracts)
+  * [transferOwnership](#transferownership)
+* [Configuring Data Properties](#configuring-data-properties)
+  * actions:
+  * [addProperty](#addproperty)
+  * [setPropertyPermissions](#setpropertypermissions)
+  * [setProperties](#setproperties)
+* [Token issuance](#token-issuance)
+  * [fees](#fees)
+  * [locked tokens](#locked-tokens)
+  * [token IDs](#token-ids)
+  * actions:
+  * [issue](#issue)
+  * [issueMultiple](#issuemultiple)
+* [Delegation](#delegation)
+  * actions:
+  * [enableDelegation](#enabledelegation)
+  * [delegate](#delegate)
+  * [undelegate](#undelegate)
+* [Other actions](#other-actions)
+  * actions:
+  * [transfer](#transfer)
+  * [burn](#burn)
+* [Tables available](#tables-available)
+  * [params](#params)
+  * [nfts](#nfts)
+  * [pendingUndelegations](#pendingundelegations)
+  * [SYMBOLinstances](#symbolinstances)
 
 # Actions available:
 ## Creating new NFTs
