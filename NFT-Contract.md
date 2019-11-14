@@ -265,7 +265,7 @@ Enables the delegation feature for a token. A fee of 1000 ENG is required to per
     }
 }
 ```
-Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action!
+Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action! One day is the minimum cooldown time.
 
 # Tables available:
 ## params:
