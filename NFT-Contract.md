@@ -813,3 +813,29 @@ contains definitions of each NFT
   * authorizedIssuingAccounts = list of Steem accounts authorized to issue tokens on behalf of the NFT owner
   * authorizedIssuingContracts = list of smart contracts authorized to issue tokens on behalf of the NFT owner
   * properties = schema definition of any data properties belonging to this NFT
+
+## pendingUndelegations
+contains records of all undelegations which are waiting for cooldown to complete
+* fields
+  * symbol = the token symbol
+  * ids = array of token IDs which are batched together in this undelegation
+  * completeTimestamp = timestamp when the undelegation will be completed (in milliseconds)
+
+## SYMBOLinstances
+Every NFT symbol has its own separate table to store NFT instances (issued tokens). The instance table name for a particular symbol is formed by taking the symbol and adding "instances" to the end of it. Thus, if you have an NFT called MYNFT, the MYNFTinstances table will store all the issued MYNFT tokens.
+* fields
+  * _id = the token ID number
+  * account = the Steem account or smart contract that holds this particular token
+  * ownedBy = indicates if this token is held in a Steem account or smart contract. For a Steem account, the value will be "u".  For a smart contract, the value will be "c".
+  * lockedTokens = describes all regular Steem Engine tokens which are locked in this particular NFT instance. If there are no locked tokens, the value will be {}
+  * properties = values of all the data properties for this particular NFT instance. If there are no data properties set, the value will be {}
+  * **(optional)** delegatedTo = if this token is delegated, will contain information about which account or contract the token is delegated to. If there is no delegation, this field will not exist (will be undefined).
+
+The delegatedTo field has its own structure as follows:
+* account = the Steem account or smart contract that the token is delegated to
+* ownedBy = indicates if the token is delegated to a Steem account or smart contract. For a Steem account, the value will be "u".  For a smart contract, the value will be "c".
+* **(optional)** undelegateAt = if this token is pending undelegation, this will be the timestamp when the undelegation will be completed (in milliseconds). If there is no pending undelegation, this field will not exist (will be undefined)
+
+* examples of typical token data:
+```
+```
