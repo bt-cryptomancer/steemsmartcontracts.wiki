@@ -132,6 +132,7 @@ Adds Steem accounts to the list of accounts that are authorized to issue new tok
     }
 }
 ```
+If the current authorized account list is ``[ "marc" ]``, then after calling the above example action, the list will be updated to ``[ "marc","satoshi","aggroed","cryptomancer" ]``
 
 
 # Tables available:
