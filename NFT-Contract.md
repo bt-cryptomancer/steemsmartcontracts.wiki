@@ -42,7 +42,7 @@ Creates a new NFT. A creation fee of 100 ENG is required.
 ```
 ## Managing NFT metadata
 ### updateUrl:
-updates the url of the token's project web site
+Updates the url of the token's project web site.
 * requires active key: no
 
 * can be called by: Steem account that owns the NFT
@@ -62,6 +62,33 @@ updates the url of the token's project web site
     }
 }
 ```
+
+### updateMetadata:
+Updates the metadata of a token.
+* requires active key: no
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * metadata (JSON): the metadata for the token (the JSON when stringified can't exceed 1000 characters)
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "updateMetadata",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "metadata": {
+            "url": "https://mycoolnft.com",
+            "icon": "https://mycoolnft.com/token.jpg",
+            "desc": "This NFT will rock your world! It has features x, y, and z. So cool!"
+        }
+    }
+}
+```
+
 
 # Tables available:
 ## nfts:
