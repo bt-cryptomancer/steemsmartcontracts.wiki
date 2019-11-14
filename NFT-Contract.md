@@ -320,7 +320,7 @@ Can be used after calling the addProperty action to change the lists of authoriz
 ```
 
 ### setProperties:
-Edits data properties on one or more instances of an NFT.
+Edits one or more data properties on one or more instances of an NFT.
 * requires active key: no
 
 * can be called by: Steem account or smart contract on the authorized list of editing accounts/contracts for the data properties in question
@@ -332,7 +332,7 @@ Edits data properties on one or more instances of an NFT.
 
 A maximum of 100 tokens can be edited in a single call of this action.
 
-* example:
+* examples:
 ```
 {
     "contractName": "nft",
@@ -352,7 +352,23 @@ A maximum of 100 tokens can be edited in a single call of this action.
         ]
     }
 }
+
+{
+    "contractName": "nft",
+    "contractAction": "setProperties",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "fromType":"contract",
+        "nfts": [
+            { "id":"1284", "properties": {
+                "isFrozen": true
+               }
+            }
+        ]
+    }
+}
 ```
+Data properties that are not included in the list of properties to edit will have their values left unchanged.
 
 ## Delegation
 ### enableDelegation:
