@@ -483,6 +483,50 @@ Issues a new instance of an NFT to a Steem account or smart contract. Requires t
 }
 ```
 
+### issueMultiple:
+Issues multiple NFT instances at once. A maximum of 10 tokens can be issued by calling this action. Issuance fees & other issuing behavior is same as for the issue action above.
+* requires active key: yes
+
+* can be called by: Steem account or smart contract on the authorized list of issuing accounts/contracts for the NFT in question
+
+* parameters:
+  * instances (array of object): a list of parameters for each token to be issued, as described above for the issue action
+
+* example:
+```
+// issue 3 tokens from contract -> a combination of users & contracts
+{
+    "contractName": "nft",
+    "contractAction": "issueMultiple",
+    "contractPayload": {
+        "instances": [
+            {
+                "fromType": "contract",
+                "symbol": "TSTNFT",
+                "to": "aggroed",
+                "feeSymbol": "ENG",
+                "properties": {"level": 0}
+            },
+            {
+                "fromType": "contract",
+                "symbol": "TSTNFT",
+                "to": "dice",
+                "toType": "contract",
+                "feeSymbol": "ENG",
+                "lockTokens": {"ENG": "5.75"}
+            },
+            {
+                "fromType": "contract",
+                "symbol": "TSTNFT",
+                "to": "marc",
+                "feeSymbol": "PAL"
+            }
+        ]
+    }
+}
+```
+Under the hood, this action simply calls the issue action repeatedly, passing in the parameters given for each instance. Note that it is possible for some tokens to be issued, and for others to fail if parameters are incorrect (it's NOT all or nothing!).
+
 ## Delegation
 ### enableDelegation:
 Enables the delegation feature for a token. A fee of 1000 ENG is required to perform this action.
