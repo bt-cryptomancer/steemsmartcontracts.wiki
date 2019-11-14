@@ -40,6 +40,28 @@ Creates a new NFT. A creation fee of 100 ENG is required.
     }
 }
 ```
+## Managing NFT metadata
+### updateUrl:
+updates the url of the token's project web site
+* requires active key: no
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * url (string): new url for the token (0 <= length <= 255)
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "updateUrl",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "url": "https://mynewurl.com"
+    }
+}
+```
 
 # Tables available:
 ## nfts:
