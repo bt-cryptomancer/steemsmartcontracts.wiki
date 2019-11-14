@@ -225,6 +225,21 @@ Transfers ownership of an NFT from the current owner to another Steem account.
 }
 ```
 
+## Configuring Data Properties
+Once you have created your new NFT, most likely the next thing you will want to do is define some data properties for it. Data properties are the details that make each NFT unique. You can have as many data properties as you want, but since on-chain storage space is precious, adding a lot of data properties will cost a lot in fees. So you are encouraged to be concise & compact when designing your storage schema, and use links to off-chain storage whenever possible.
+
+The first 3 data properties are free. For each data property added beyond the first three, you must pay a fee of 100 ENG.
+
+Data properties are limited to the following types:
+
+* number = represents any number, can be integer or floating type. The precision of a number is limited to what is supported by Javascript number primitives (since Javascript is what smart contracts are implemented in). If you require a greater degree of precision, or if rounding errors are of concern (for example with financial applications), then you should use the string data property type instead.
+* string = can contain any text data, limited to a maximum of 100 characters
+* boolean = represents a true / false value
+
+In addition, data properties can be defined as **read only**. A read only property can be set exactly one time, and then never changed again. This is ideal for static data that needs to be set on an NFT during issuance and does not require later edits.
+
+As with an NFT's list of authorized issuing accounts & contracts, similarly each individual data property also has a list of accounts & contracts that are authorized to edit that property.
+
 ## Delegation
 ### enableDelegation:
 Enables the delegation feature for a token. A fee of 1000 ENG is required to perform this action.
