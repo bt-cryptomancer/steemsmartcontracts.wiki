@@ -232,7 +232,7 @@ The first 3 data properties are free. For each data property added beyond the fi
 
 Data properties are limited to the following types:
 
-* **number** = represents any number, can be integer or floating type. The precision of a number is limited to what is supported by Javascript number primitives (since Javascript is what smart contracts are implemented in). If you require a greater degree of precision, or if rounding errors are of concern (for example with financial applications), then you should use the string data property type instead.
+* **number** = represents any number, can be integer or floating point. The precision of a number is limited to what is supported by Javascript number primitives (since Javascript is what smart contracts are implemented in). If you require a greater degree of precision, or if rounding errors are of concern (for example with financial applications), then you should use the string data property type instead.
 * **string** = can contain any text data, limited to a maximum of 100 characters
 * **boolean** = represents a true / false value
 
