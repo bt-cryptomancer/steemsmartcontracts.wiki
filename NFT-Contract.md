@@ -412,6 +412,43 @@ Enables the delegation feature for a token. A fee of 1000 ENG is required to per
 ```
 Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action! One day is the minimum cooldown time.
 
+## Other actions
+### burn:
+Burns one or more tokens. When a token is burned, it is sent to the null account and the circulating supply of that NFT is reduced by 1. In addition, any locked tokens contained within the burned token will be released and transferred back to the account that held the burned token.
+* requires active key: yes
+
+* can be called by: Steem account or smart contract that holds the token(s) to be burned
+
+* parameters:
+  * **(optional)** fromType (string): indicates whether this action is being called by a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user. Note that a smart contract can still set this to user in order to execute the action on behalf of a Steem account rather than the calling contract itself.
+  * nfts (array of object): list of tokens to burn. Should be formatted as follows: ``[ {"symbol":"SYMBOLONE", "ids":["1","2","3", ...]}, {"symbol":"SYMBOLTWO", "ids":["1","2","3", ...]}, ... ]``
+
+A maximum of 100 tokens can be burned in a single call of this action. Note that tokens cannot be burned if they are currently being delegated to another account.
+
+* examples:
+```
+{
+    "contractName": "nft",
+    "contractAction": "burn",
+    "contractPayload": {
+        "nfts": [ {"symbol":"TESTNFT", "ids":["666"]} ]
+    }
+}
+
+{
+    "contractName": "nft",
+    "contractAction": "burn",
+    "contractPayload": {
+        "fromType": "contract",
+        "nfts": [
+            {"symbol":"TESTNFT", "ids":["12","45","882"]},
+            {"symbol":"MYNFT", "ids":["672","33"]},
+            {"symbol":"DRAGON", "ids":["123456"]}
+        ]
+    }
+}
+```
+
 # Tables available:
 ## params:
 contains contract parameters such as the current fees
