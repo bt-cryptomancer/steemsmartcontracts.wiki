@@ -1,3 +1,7 @@
+# Table of Contents
+
+* [Creating new NFTS](#creating-new-nfts)
+
 # Actions available:
 ## Creating new NFTs
 ### create:
