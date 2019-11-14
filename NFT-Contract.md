@@ -89,6 +89,28 @@ Updates the metadata of a token.
 }
 ```
 
+### updateName:
+Updates the user friendly name of an NFT.
+* requires active key: no
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * name (string): name of the token (letters, numbers, whitespace only, max length of 50)
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "updateName",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "name": "My Awesome NFT"
+    }
+}
+```
+
 
 # Tables available:
 ## nfts:
