@@ -790,6 +790,7 @@ A maximum of 100 tokens can be burned in a single call of this action. Note that
 ```
 
 # Tables available:
+Note: all tables below have an implicit _id field that provides a unique numeric identifier for each particular object in the database. Most of the time the _id field is not important, so we have omitted it from table descriptions. The one exception is the NFT instance table, as the _id serves as the token ID used to refer to that particular token in data queries and various smart contract actions.
 ## params:
 contains contract parameters such as the current fees
 * fields
@@ -814,6 +815,60 @@ contains definitions of each NFT
   * authorizedIssuingContracts = list of smart contracts authorized to issue tokens on behalf of the NFT owner
   * properties = schema definition of any data properties belonging to this NFT
 
+The properties field is a dictionary mapping property names to schema that have their own structure as follows:
+* type = indicates the type of the data property. Can be string, number, or boolean.
+* isReadOnly = if true, this data property can be set exactly once and then never changed again.
+* authorizedEditingAccounts = list of Steem accounts that are authorized to edit this data property
+* authorizedEditingContracts = list of smart contracts that are authorized to edit this data property
+
+example of a typical NFT definition:
+```
+{
+    _id: 1,
+    issuer: 'cryptomancer',
+    symbol: 'TSTNFT',
+    name: 'test NFT',
+    metadata: '{\"url\":\"https://my-test-nft.com\",\"icon\":\"https://my-test-nft.com/image.jpg\",\"desc\":\"My cool token will rule the world!\"}',
+    maxSupply: 1000,
+    supply: 456,
+    circulatingSupply: 450,
+    delegationEnabled: true,
+    undelegationCooldown: 7,
+    authorizedIssuingAccounts: [ 'cryptomancer' ],
+    authorizedIssuingContracts: [],
+    properties: { 
+        color:
+          {
+            type: 'string',
+            isReadOnly: false,
+            authorizedEditingAccounts: [ 'cryptomancer' ],
+            authorizedEditingContracts: []
+          },
+        level:
+          {
+            type: 'number',
+            isReadOnly: false,
+            authorizedEditingAccounts: [ 'cryptomancer' ],
+            authorizedEditingContracts: []
+          },
+        frozen:
+          {
+            type: 'boolean',
+            isReadOnly: true,
+            authorizedEditingAccounts: [ 'cryptomancer' ],
+            authorizedEditingContracts: []
+          },
+        isFood:
+          {
+            type: 'boolean',
+            isReadOnly: false,
+            authorizedEditingAccounts: [ 'cryptomancer' ],
+            authorizedEditingContracts: []
+          }
+    }
+}
+```
+
 ## pendingUndelegations
 contains records of all undelegations which are waiting for cooldown to complete
 * fields
@@ -836,7 +891,7 @@ The delegatedTo field has its own structure as follows:
 * ownedBy = indicates if the token is delegated to a Steem account or smart contract. For a Steem account, the value will be "u".  For a smart contract, the value will be "c".
 * **(optional)** undelegateAt = if this token is pending undelegation, this will be the timestamp when the undelegation will be completed (in milliseconds). If there is no pending undelegation, this field will not exist (will be undefined)
 
-* examples of typical token data:
+examples of typical token data:
 ```
 {
     _id: 4,
