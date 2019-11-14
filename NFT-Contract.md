@@ -243,7 +243,7 @@ In addition, data properties can be defined as **read only**. A read only proper
 As with an NFT's list of authorized issuing accounts & contracts, similarly each individual data property also has a list of accounts & contracts that are authorized to edit that property.
 
 ### addProperty:
-Adds a new data property schema to an existing NFT definition.
+Adds a new data property schema to an existing NFT definition. For every data property added beyond the third, a 100 ENG fee is required.
 * requires active key: yes
 
 * can be called by: Steem account that owns the NFT
@@ -288,6 +288,33 @@ Adds a new data property schema to an existing NFT definition.
         "type": "boolean",
         "authorizedEditingAccounts": [ "cryptomancer" ],
         "authorizedEditingContracts": [ "mycontract","myothercontract" ]
+    }
+}
+```
+Note that once a data property name and type are set, they can NOT be changed. Also, data property schemas cannot be deleted once added.
+
+### setPropertyPermissions:
+Can be used after calling the addProperty action to change the lists of authorized editing accounts & contracts for a given data property. There is a maximum limit of 10 accounts/contracts that can be on each list.
+* requires active key: yes
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * name (string): name of the data property (letters & numbers only, max length of 25)
+  * **(optional)** accounts (array of string): a list of Steem accounts which are authorized to edit this data property on behalf of the NFT owner. This list will completely replace the current one (not add to it).
+  * **(optional)** contracts (array of string): a list of smart contracts which are authorized to edit this data property on behalf of the NFT owner. This list will completely replace the current one (not add to it).
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "setPropertyPermissions",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "name": "color",
+        "accounts": [ "cryptomancer","marc" ],
+        "contracts": []       // setting an empty array will clear the current list
     }
 }
 ```
