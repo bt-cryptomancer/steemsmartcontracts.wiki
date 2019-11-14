@@ -413,6 +413,78 @@ Enables the delegation feature for a token. A fee of 1000 ENG is required to per
 Once delegation is enabled, the undelegation cooldown time can NOT be changed, so choose thoughtfully before calling this action! One day is the minimum cooldown time.
 
 ## Other actions
+### transfer:
+Transfers one or more tokens to another account or smart contract.
+* requires active key: yes
+
+* can be called by: Steem account or smart contract that holds the token(s) to be transferred
+
+* parameters:
+  * to (string): Steem account or smart contract to transfer the token(s) to
+  * **(optional)** fromType (string): indicates whether this action is being called by a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user. Note that a smart contract can still set this to user in order to execute the transfer on behalf of a Steem account rather than the calling contract itself.
+  * **(optional)** toType (string): indicates whether the destination specified by the "to" parameter is a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user.
+  * nfts (array of object): list of tokens to transfer. Should be formatted as follows: ``[ {"symbol":"SYMBOLONE", "ids":["1","2","3", ...]}, {"symbol":"SYMBOLTWO", "ids":["1","2","3", ...]}, ... ]``
+
+A maximum of 100 tokens can be transferred in a single call of this action. Note that tokens cannot be transferred if they are currently being delegated to another account. Also, tokens cannot be transferred to null; for that you need to use the burn action.
+
+* examples:
+```
+// user -> user
+{
+    "contractName": "nft",
+    "contractAction": "transfer",
+    "contractPayload": {
+        "to": "cryptomancer",
+        "nfts": [
+            {"symbol":"TSTNFT", "ids":["200"]},
+            {"symbol":"DRAGON", "ids":["1","1000","10000","9999"]}
+        ]
+    }
+}
+
+// user -> contract
+{
+    "contractName": "nft",
+    "contractAction": "transfer",
+    "contractPayload": {
+        "to": "splinterlands",
+        "toType":"contract",
+        "nfts": [
+            {"symbol":"TSTNFT", "ids":["200"]},
+            {"symbol":"DRAGON", "ids":["1","1000","10000","9999"]}
+        ]
+    }
+}
+
+// contract -> contract
+{
+    "contractName": "nft",
+    "contractAction": "transfer",
+    "contractPayload": {
+        "to": "splinterlands",
+        "toType":"contract",
+        "fromType":"contract",
+        "nfts": [
+            {"symbol":"DRAGON", "ids":["111","112"]}
+        ]
+    }
+}
+
+// contract -> user
+{
+    "contractName": "nft",
+    "contractAction": "transfer",
+    "contractPayload": {
+        "to": "aggroed",
+        "toType":"user",      // could have omitted this, but including it here for clarity
+        "fromType":"contract",
+        "nfts": [
+            {"symbol":"NFTNFT", "ids":["987654"]}
+        ]
+    }
+}
+```
+
 ### burn:
 Burns one or more tokens. When a token is burned, it is sent to the null account and the circulating supply of that NFT is reduced by 1. In addition, any locked tokens contained within the burned token will be released and transferred back to the account that held the burned token.
 * requires active key: yes
