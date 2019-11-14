@@ -36,7 +36,7 @@ Creates a new NFT. A creation fee of 100 ENG is required.
         "url": "https://mynft.com"
         "maxSupply": "1000",
         "authorizedIssuingAccounts": [ "cryptomancer","aggroed","harpagon" ],
-        "authorizedIssuingContracts": ["mycontract","myothercontract"]
+        "authorizedIssuingContracts": [ "mycontract","myothercontract" ]
     }
 }
 ```
