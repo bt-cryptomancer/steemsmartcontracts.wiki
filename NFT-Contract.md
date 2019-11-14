@@ -484,6 +484,25 @@ Issues a new instance of an NFT to a Steem account or smart contract. Requires t
     }
 }
 ```
+A successful issue action will emit an "issue" event for each token issued:
+``from: issuing account, fromType: user or contract, to: destination account, toType: user or contract, symbol, lockedTokens: list of locked tokens, properties: any data properties set, id: token ID of newly issued token as an integer``
+example:
+```
+{
+    "contract": "nft",
+    "event": "issue",
+    "data": {
+        "from": "cryptomancer",
+        "fromType": "user",
+        "to": "aggroed",
+        "toType": "user",
+        "symbol": "TSTNFT",
+        "lockedTokens": {"ENG": "10"},
+        "properties": {"color": "yellow"},
+        "id": 2
+    }
+}
+```
 
 ### issueMultiple:
 Issues multiple NFT instances at once. A maximum of 10 tokens can be issued by calling this action. Issuance fees & other issuing behavior is same as for the issue action above.
@@ -642,6 +661,9 @@ A maximum of 100 tokens can be delegated in a single call of this action. Note t
     }
 }
 ```
+A successful delegate action will emit a "delegate" event for each token delegated:
+``from: token holder, fromType: u or c, to: account delegated to, toType: u or c, symbol, id``
+
 ### undelegate:
 Undelegates one or more tokens that have previously been delegated. If an undelegation is currently pending, calling this action again will have no effect. Tokens being undelegated have to wait for the cooldown time (see enableDelegation action above) to elapse before the undelegation will complete.
 * requires active key: yes
@@ -679,6 +701,11 @@ A maximum of 100 tokens can be undelegated in a single call of this action.
     }
 }
 ```
+A successful undelegate action will emit an "undelegateStart" event for each token undelegated:
+``from: account undelegated from, fromType: u or c, symbol, id``
+
+When the undelegation cooldown is complete, an "undelegateDone" event will be emitted for each completed undelegation grouping:
+``symbol, ids: list of token IDs grouped together for undelegation``
 
 ## Other actions
 ### transfer:
@@ -752,6 +779,8 @@ A maximum of 100 tokens can be transferred in a single call of this action. Note
     }
 }
 ```
+A successful transfer action will emit a "transfer" event for each token transferred:
+``from: original token holder, fromType: u or c, to: new token holder, toType: u or c, symbol, id``
 
 ### burn:
 Burns one or more tokens. When a token is burned, it is sent to the null account and the circulating supply of that NFT is reduced by 1. In addition, any locked tokens contained within the burned token will be released and transferred back to the account that held the burned token.
@@ -788,6 +817,8 @@ A maximum of 100 tokens can be burned in a single call of this action. Note that
     }
 }
 ```
+A successful burn action will emit a "burn" event for each token burned:
+``account: who burned it, ownedBy: u or c, unlockedTokens: released token list, symbol, id``
 
 # Tables available:
 Note: all tables below have an implicit _id field that provides a unique numeric identifier for each particular object in the database. Most of the time the _id field is not important, so we have omitted it from table descriptions. The one exception is the NFT instance table, as the _id serves as the token ID used to refer to that particular token in data queries and various smart contract actions.
