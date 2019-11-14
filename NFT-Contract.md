@@ -441,6 +441,46 @@ Issues a new instance of an NFT to a Steem account or smart contract. Requires t
         }
     }
 }
+
+// issue from contract -> contract
+{
+    "contractName": "nft",
+    "contractAction": "issue",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "to": "acontract",
+        "toType": "contract",
+        "fromType":"contract",
+        "feeSymbol": "ENG",
+        "properties": {
+            "color": "gold",
+            "xp": 0,
+            "isPremium": false
+        }
+    }
+}
+
+// issue from contract -> user
+{
+    "contractName": "nft",
+    "contractAction": "issue",
+    "contractPayload": {
+        "symbol": "DRAGON",
+        "to": "cryptomancer",
+        "toType": "user",      // could be omitted, but we include it here for clarity
+        "fromType":"contract",
+        "feeSymbol": "PAL",
+        "lockTokens": {
+            "SPT": "0.01"
+        },
+        "properties": {
+            "type": "wyvern",
+            "xp": 0,
+            "hp": 200,
+            "isFireBreathing": true
+        }
+    }
+}
 ```
 
 ## Delegation
