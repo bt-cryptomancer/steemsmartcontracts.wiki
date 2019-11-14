@@ -397,6 +397,52 @@ Each issued NFT token has its own unique ID number. This ID starts at 1 for each
 
 Token IDs are always represented as strings when used in arguments to contract actions. Note that ID numbers are not globally unique; they will only be unique for a given symbol (i.e. MYNFT can have a token with id 5, and OTHERNFT can also have a token with id 5). The combination of symbol and ID number uniquely identifies a token (or NFT instance, as we sometimes refer to them).
 
+### issue:
+Issues a new instance of an NFT to a Steem account or smart contract. Requires the issuance fee to be paid as described above. The ID of the newly issued token will be returned as part of an "issue" emission in transaction logs.
+* requires active key: yes
+
+* can be called by: Steem account or smart contract on the authorized list of issuing accounts/contracts for the NFT in question
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * to (string): Steem account or smart contract to issue the token to
+  * feeSymbol (string): the symbol of the regular Steem Engine token to be used for paying issuance fees. Initially, ENG and PAL are the only valid fee symbols, though other types may be added later.
+  * **(optional)** fromType (string): indicates whether this action is being called by a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user. Note that a smart contract can still set this to user in order to perform the issuance on behalf of a Steem account rather than the calling contract itself.
+  * **(optional)** toType (string): indicates whether the destination specified by the "to" parameter is a Steem account or a smart contract. Can be set to user or contract. If not specified, defaults to user.
+  * **(optional)** lockTokens (dictionary object): if desired, specifies a basket of regular Steem Engine tokens to be locked within the newly issued NFT instance, as described above. Should be formatted as follows: ``{"SYMBOLONE": "quantity to lock", "SYMBOLTWO": "quantity to lock", ...}``. Note that only regular tokens can be locked like this, not other NFTs.
+  * **(optional)** properties (dictionary object): if desired, data properties can be set directly at issuance time using this parameter. Should be formatted as follows: ``{ "name1":"value1", "name2":"value2", ... }``
+
+* examples:
+```
+// issue from user -> user
+{
+    "contractName": "nft",
+    "contractAction": "issue",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "to": "aggroed",
+        "feeSymbol": "PAL"
+    }
+}
+
+// issue from user -> contract
+{
+    "contractName": "nft",
+    "contractAction": "issue",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "to": "acontract",
+        "toType": "contract",
+        "feeSymbol": "ENG",
+        "lockTokens": {
+            "ENG": "3.5",
+            "BETA": "10",
+            "SCT": "1.123"
+        }
+    }
+}
+```
+
 ## Delegation
 ### enableDelegation:
 Enables the delegation feature for a token. A fee of 1000 ENG is required to perform this action.
