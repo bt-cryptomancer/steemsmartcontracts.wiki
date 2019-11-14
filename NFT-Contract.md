@@ -180,6 +180,29 @@ Removes Steem accounts from the list of accounts that are authorized to issue ne
 ```
 If the current authorized account list is ``[ "satoshi","aggroed","cryptomancer" ]``, then after calling the above example action, the list will be updated to ``[ "cryptomancer" ]``
 
+### removeAuthorizedIssuingContracts:
+Removes smart contracts from the list of contracts that are authorized to issue new tokens on behalf of the NFT owner. This will NOT replace the existing list; it only removes from it.
+* requires active key: yes
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * contracts (array of string): a list of smart contracts to remove from the authorized list
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "removeAuthorizedIssuingContracts",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "contracts": [ "mycontract","mygamecontract" ]
+    }
+}
+```
+If the current authorized contract list is ``[ "mycontract","anothercontract","mygamecontract" ]``, then after calling the above example action, the list will be updated to ``[ "anothercontract" ]``
+
 
 # Tables available:
 ## params:
