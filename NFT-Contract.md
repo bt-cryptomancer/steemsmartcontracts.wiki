@@ -134,6 +134,29 @@ Adds Steem accounts to the list of accounts that are authorized to issue new tok
 ```
 If the current authorized account list is ``[ "marc" ]``, then after calling the above example action, the list will be updated to ``[ "marc","satoshi","aggroed","cryptomancer" ]``
 
+### addAuthorizedIssuingContracts:
+Adds smart contracts to the list of contracts that are authorized to issue new tokens on behalf of the NFT owner. This will NOT replace the existing list; it only adds to it. There is a maximum limit of 10 smart contracts that can be on this list.
+* requires active key: yes
+
+* can be called by: Steem account that owns the NFT
+
+* parameters:
+  * symbol (string): symbol of the token (uppercase letters only, max length of 10)
+  * contracts (array of string): a list of smart contracts to add to the authorized list
+
+* example:
+```
+{
+    "contractName": "nft",
+    "contractAction": "addAuthorizedIssuingContracts",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "contracts": [ "mycontract","anothercontract","mygamecontract" ]
+    }
+}
+```
+If the current authorized contract list is ``[ "splinterlands" ]``, then after calling the above example action, the list will be updated to ``[ "splinterlands","mycontract","anothercontract","mygamecontract" ]``
+
 
 # Tables available:
 ## params:
