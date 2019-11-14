@@ -663,6 +663,21 @@ A maximum of 100 tokens can be delegated in a single call of this action. Note t
 ```
 A successful delegate action will emit a "delegate" event for each token delegated:
 ``from: token holder, fromType: u or c, to: account delegated to, toType: u or c, symbol, id``
+example:
+```
+{
+    "contract": "nft",
+    "event": "delegate",
+    "data": {
+        "from": "testContract",
+        "fromType": "c",
+        "to": "harpagon",
+        "toType": "u",
+        "symbol": "TEST",
+        "id": "4"
+    }
+}
+```
 
 ### undelegate:
 Undelegates one or more tokens that have previously been delegated. If an undelegation is currently pending, calling this action again will have no effect. Tokens being undelegated have to wait for the cooldown time (see enableDelegation action above) to elapse before the undelegation will complete.
@@ -703,9 +718,33 @@ A maximum of 100 tokens can be undelegated in a single call of this action.
 ```
 A successful undelegate action will emit an "undelegateStart" event for each token undelegated:
 ``from: account undelegated from, fromType: u or c, symbol, id``
+example:
+```
+{
+    "contract": "nft",
+    "event": "undelegateStart",
+    "data": {
+        "from": "cryptomancer",
+        "fromType": "u",
+        "symbol": "TEST",
+        "id": "999"
+    }
+}
+```
 
 When the undelegation cooldown is complete, an "undelegateDone" event will be emitted for each completed undelegation grouping:
 ``symbol, ids: list of token IDs grouped together for undelegation``
+example:
+```
+{
+    "contract": "nft",
+    "event": "undelegateDone",
+    "data": {
+        "symbol": "TEST",
+        "ids": [ 2, 3, 4 ]
+    }
+}
+```
 
 ## Other actions
 ### transfer:
@@ -781,6 +820,21 @@ A maximum of 100 tokens can be transferred in a single call of this action. Note
 ```
 A successful transfer action will emit a "transfer" event for each token transferred:
 ``from: original token holder, fromType: u or c, to: new token holder, toType: u or c, symbol, id``
+example:
+```
+{
+    "contract": "nft",
+    "event": "transfer",
+    "data": {
+        "from": "aggroed",
+        "fromType": "u",
+        "to": "cryptomancer",
+        "toType": "u",
+        "symbol": "TEST",
+        "id": "1000"
+    }
+}
+```
 
 ### burn:
 Burns one or more tokens. When a token is burned, it is sent to the null account and the circulating supply of that NFT is reduced by 1. In addition, any locked tokens contained within the burned token will be released and transferred back to the account that held the burned token.
@@ -819,6 +873,20 @@ A maximum of 100 tokens can be burned in a single call of this action. Note that
 ```
 A successful burn action will emit a "burn" event for each token burned:
 ``account: who burned it, ownedBy: u or c, unlockedTokens: released token list, symbol, id``
+example:
+```
+{
+    "contract": "nft",
+    "event": "burn",
+    "data": {
+        "account": "aggroed",
+        "ownedBy": "u",
+        "unlockedTokens": {"ENG":"15", "TKN":"0.75"},
+        "symbol": "TSTNFT",
+        "id": "305"
+    }
+}
+```
 
 # Tables available:
 Note: all tables below have an implicit _id field that provides a unique numeric identifier for each particular object in the database. Most of the time the _id field is not important, so we have omitted it from table descriptions. The one exception is the NFT instance table, as the _id serves as the token ID used to refer to that particular token in data queries and various smart contract actions.
