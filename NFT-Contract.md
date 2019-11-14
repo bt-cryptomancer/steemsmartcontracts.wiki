@@ -15,16 +15,30 @@ Creates a new NFT. A creation fee of 100 ENG is required.
   * **(optional)** authorizedIssuingContracts (array of string): a list of smart contracts which are authorized to issue new tokens on behalf of the NFT owner. If no list is provided, then no smart contracts will be authorized as such.
 
 * examples:
-`{
-    "contractName": "tokens",
+```
+{
+    "contractName": "nft",
     "contractAction": "create",
     "contractPayload": {
-        "symbol": "TKN",
-        "name": "my token",
-        "precision": 8,
-        "maxSupply": "1000",
-        "url": "myawesomeproject.com"
+        "symbol": "TESTNFT",
+        "name": "My Test NFT",
+        "url": "https://mynft.com"
+        "maxSupply": "1000"
     }
-}`
+}
+
+{
+    "contractName": "nft",
+    "contractAction": "create",
+    "contractPayload": {
+        "symbol": "TESTNFT",
+        "name": "My Test NFT",
+        "url": "https://mynft.com"
+        "maxSupply": "1000",
+        "authorizedIssuingAccounts": [ "cryptomancer","aggroed","harpagon" ],
+        "authorizedIssuingContracts": ["mycontract","myothercontract"]
+    }
+}
+```
 
 # Tables available:
