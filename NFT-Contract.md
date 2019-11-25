@@ -39,6 +39,7 @@
   * [nfts](#nfts)
   * [pendingUndelegations](#pendingundelegations)
   * [SYMBOLinstances](#symbolinstances)
+* [Example smart contract for token issuance](#example-smart-contract-for-token-issuance)
 
 # Actions available:
 ## Creating new NFTs
@@ -1076,7 +1077,7 @@ examples of typical token data:
 }
 ```
 
-## Example smart contract for token issuance
+# Example smart contract for token issuance
 
 The crittermanager contract serves as a reference example of how to do Splinterlands style NFT pack issuance. The comments in the source code should give a good idea of how it works. It demonstrates the following features:
 
